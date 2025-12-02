@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SPSS 功能</title>
+</head>
+<body>
+    <h2>已登入 API Key: {{ api_key }}</h2>
+    <form action="/run_function" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="api_key" value="{{ api_key }}">
+        <label for="function">選擇功能:</label>
+        <select name="function_name" id="function">
+            {% for func in functions %}
+            <option value="{{ func }}">{{ func }}</option>
+            {% endfor %}
+        </select><br><br>
+
+        <label for="file">上傳檔案:</label>
+        <input type="file" name="file" id="file" required><br><br>
+
+        <button type="submit">執行</button>
+    </form>
+</body>
+</html>

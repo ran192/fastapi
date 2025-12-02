@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>輸入 API Key</title>
+</head>
+<body>
+    <h2>請輸入 API Key</h2>
+    <form action="/login" method="post">
+        <input type="text" name="api_key" placeholder="API Key" required>
+        <button type="submit">登入</button>
+    </form>
+    {% if error %}
+    <p style="color:red;">{{ error }}</p>
+    {% endif %}
+</body>
+</html>
